@@ -1,0 +1,1 @@
+jq -r 'def p: if type == "number" then "\(round)%" else "–" end; "agent: " + (.agent.name // "none") + " · 5h " + (.rate_limits.five_hour.used_percentage | p) + " · week " + (.rate_limits.seven_day.used_percentage | p)'
